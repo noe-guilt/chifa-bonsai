@@ -1,0 +1,195 @@
+@charset "UTF-8";
+.historia {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3.5rem var(--lado) 2.5rem;
+  background-color: var(--beige);
+}
+
+.historia__titulo {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+}
+
+.historia__resena {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+.proposito {
+  display: grid;
+  background-color: var(--beige);
+}
+
+.proposito__figura {
+  --lado-dado: min(52vw, 280px); /* tamaño del dado en celular*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--lado-dado) * 1.9);
+}
+
+.escena {
+  width: var(--lado-dado);
+  height: var(--lado-dado);
+  -webkit-perspective: 900px;
+  perspective: 900px;
+}
+
+.recorrido {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.figura {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  animation: girar 4s linear infinite;
+}
+
+/* Al pasar el mouse por encima, el dado se detiene para ver las fotos */
+.escena:hover .figura {
+  animation-play-state: paused;
+}
+
+.cara {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.cara img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Posición de cada cara del cubo */
+.frente {
+  transform: translateZ(calc(var(--lado-dado) / 2));
+}
+
+.atras {
+  transform: rotateY(180deg) translateZ(calc(var(--lado-dado) / 2));
+}
+
+.derecha {
+  transform: rotateY(90deg) translateZ(calc(var(--lado-dado) / 2));
+}
+
+.izquierda {
+  transform: rotateY(-90deg) translateZ(calc(var(--lado-dado) / 2));
+}
+
+.arriba {
+  transform: rotateX(90deg) translateZ(calc(var(--lado-dado) / 2));
+}
+
+.abajo {
+  transform: rotateX(-90deg) translateZ(calc(var(--lado-dado) / 2));
+}
+
+.frente {
+  background: rgba(239, 68, 68, 0.92);
+}
+
+.atras {
+  background: rgba(59, 130, 246, 0.92);
+}
+
+.derecha {
+  background: rgba(234, 179, 8, 0.92);
+}
+
+.izquierda {
+  background: rgba(249, 115, 22, 0.92);
+}
+
+.arriba {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.abajo {
+  background: rgba(17, 24, 39, 0.92);
+}
+
+@keyframes girar {
+  from {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(720deg) rotateY(720deg) rotateZ(360deg);
+  }
+}
+.proposito__contenido {
+  padding: 2.5rem var(--lado);
+}
+
+.proposito__titulo {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.proposito__texto {
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 768px) {
+  .historia {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+  }
+  .historia__resena {
+    padding-top: 1.5rem;
+  }
+  .proposito {
+    grid-template-columns: 1fr 1fr;
+  }
+  .proposito__contenido {
+    align-self: center;
+    padding: 3rem clamp(2rem, 5vw, 4.5rem);
+  }
+}
+/* Tablet: dado más grande */
+@media (min-width: 768px) {
+  .proposito__figura {
+    --lado-dado: 26vw;
+  }
+}
+/* Computadora: la columna del dado se ensancha y el dado crece hasta 440px */
+@media (min-width: 1024px) {
+  .proposito {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .proposito__figura {
+    --lado-dado: min(30vw, 440px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figura {
+    animation: none;
+    transform: rotateX(-20deg) rotateY(-30deg);
+  }
+}
+.cabecera {
+  background-color: var(--fondo);
+  border-bottom: 1px solid rgba(44, 26, 20, 0.08);
+}

@@ -1,0 +1,171 @@
+@charset "UTF-8";
+.carta {
+  padding: 2rem var(--lado) 4rem;
+}
+
+/* Barra de categorías: en celular se desliza de lado */
+.categorias {
+  margin-bottom: 2.5rem;
+  padding: 0.6rem;
+  border-radius: 999px;
+  background-color: var(--marron-barra);
+}
+
+.categorias__lista {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.categorias__lista::-webkit-scrollbar {
+  display: none;
+}
+
+.categorias__enlace {
+  display: block;
+  padding: 0.8rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f6ece4;
+  transition: background-color 0.2s ease;
+}
+
+.categorias__enlace:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.categorias__enlace--activo,
+.categorias__enlace--activo:hover {
+  background-color: #fff;
+  font-weight: 600;
+  color: var(--marron-oscuro);
+}
+
+@supports selector(:has(*)) {
+  .categoria {
+    display: none;
+    scroll-margin-top: 8rem;
+  }
+  .categoria:target,
+  .carta:not(:has(.categoria:target)) #platos-destacados {
+    display: block;
+  }
+  /* Cuando eliges otra categoría, "Platos destacados" deja de verse marcada */
+  .carta:has(.categoria:target) .categorias__enlace--activo {
+    background-color: transparent;
+    font-weight: 500;
+    color: #f6ece4;
+  }
+  /* La barra marca la categoría que estás viendo */
+  .carta:has(#platos-destacados:target) a[href="#platos-destacados"],
+  .carta:has(#platos-dulces:target) a[href="#platos-dulces"],
+  .carta:has(#platos-salados:target) a[href="#platos-salados"],
+  .carta:has(#combinaciones:target) a[href="#combinaciones"],
+  .carta:has(#sopas:target) a[href="#sopas"],
+  .carta:has(#entradas:target) a[href="#entradas"],
+  .carta:has(#bebidas-frias:target) a[href="#bebidas-frias"],
+  .carta:has(#infusiones:target) a[href="#infusiones"] {
+    background-color: #fff;
+    font-weight: 600;
+    color: var(--marron-oscuro);
+  }
+}
+.categoria__etiqueta {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--acento-texto);
+}
+
+.categoria__titulo {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Tarjetas de platos */
+.platos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.plato {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background-color: #fffdf9;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plato:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(44, 26, 20, 0.2);
+}
+
+.plato__imagen {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.plato__cuerpo {
+  padding: 1.25rem 1.4rem 1.6rem;
+}
+
+.plato__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.plato__nombre {
+  font-size: 1.55rem;
+}
+
+.plato__precio {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--acento-texto);
+}
+
+.plato__descripcion {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 768px) {
+  .platos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .plato__imagen {
+    height: 230px;
+  }
+}
+@media (min-width: 1024px) {
+  .categorias__lista {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+  }
+  .platos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .plato__imagen {
+    height: 250px;
+  }
+}

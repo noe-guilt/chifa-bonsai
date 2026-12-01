@@ -1,0 +1,93 @@
+@charset "UTF-8";
+.espacio {
+  padding: 3.5rem var(--lado) 4rem;
+  background-color: var(--beige);
+  text-align: center;
+}
+
+.espacio__etiqueta {
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento-texto);
+}
+
+.espacio__titulo {
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.galeria__item {
+  height: 220px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.galeria__item--principal {
+  height: 280px;
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.04);
+}
+
+@media (min-width: 768px) {
+  .galeria {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, clamp(150px, 18vw, 210px));
+  }
+  .galeria__item,
+  .galeria__item--principal {
+    height: auto;
+  }
+  .galeria__item--principal {
+    grid-row: 1/span 2;
+  }
+}
+.frase {
+  padding: 4rem var(--lado);
+  background-color: var(--marron-banda);
+  text-align: center;
+  color: #fff;
+}
+
+.frase__cita::before {
+  content: "“";
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-titulos);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.frase__texto {
+  max-width: 46rem;
+  margin: 0 auto 2.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.45rem, 3.4vw, 2.2rem);
+  line-height: 1.4;
+  color: #f6ece4;
+}
+
+.frase__autor {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

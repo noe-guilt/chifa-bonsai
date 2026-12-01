@@ -1,0 +1,151 @@
+
+@use "variables" as *;
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  min-height: 520px;
+  padding: 4rem var(--lado) 2rem;
+  overflow: hidden;
+  background-color: var(--marron-oscuro);
+}
+
+.hero__imagen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%; 
+  transform-origin: 50% 70%;
+  will-change: transform;
+  animation: portada-zoom 40s ease-in-out infinite alternate;
+}
+
+
+@keyframes portada-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* Entrada suave del título, el botón y los horarios */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__contenido {
+  animation: aparecer 1s ease-out 0.3s both;
+}
+
+.horarios {
+  animation: aparecer 1s ease-out 0.7s both;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__imagen {
+    transform: none;
+    animation: none;
+  }
+
+  .hero__contenido,
+  .horarios {
+    animation: none;
+  }
+}
+
+/* Degradado para que el texto blanco se lea sobre la foto */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, rgba(20, 10, 5, 0.6) 0%, rgba(20, 10, 5, 0) 55%);
+}
+
+.hero__contenido,
+.horarios {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__titulo {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero__descripcion {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.horarios {
+  align-self: flex-start;
+  padding: 1.1rem 1.4rem;
+  border-radius: 16px;
+  background-color: rgba(255, 249, 240, 0.94);
+}
+
+.horarios__titulo {
+  margin-bottom: 0.35rem;
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.horarios__dias,
+.horarios__horas {
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--marron-texto);
+}
+
+@media (min-width: $breakpoint-tablet) {
+  .hero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: clamp(520px, 80vh, 820px);
+    padding-bottom: 6rem;
+  }
+
+  .horarios {
+    align-self: flex-end;
+  }
+}

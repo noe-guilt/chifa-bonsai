@@ -1,0 +1,166 @@
+
+
+@use "variables" as *;
+
+.reserva {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;              
+  min-height: 60vh;
+  padding: 4rem var(--lado) 4.5rem;
+  text-align: center;
+
+
+  background-color: #2b1a14;
+
+
+  background:
+    url("../img/webp/reserva-fondo.webp") center / cover no-repeat,
+    radial-gradient(circle at 12% 25%, rgba(230, 120, 60, 0.75) 0%, transparent 28%),
+    radial-gradient(circle at 88% 20%, rgba(210, 80, 50, 0.7) 0%, transparent 26%),
+    radial-gradient(circle at 70% 85%, rgba(240, 150, 60, 0.55) 0%, transparent 30%),
+    #2b1a14;
+}
+
+
+.reserva::before,
+.reserva::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -30%;
+  bottom: -20%;
+  left: -30%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-filter: blur(45px);
+  filter: blur(45px);
+  will-change: transform;
+}
+
+.reserva::before {
+  background:
+    radial-gradient(ellipse 35% 55% at 35% 50%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 55% 45%, rgba(255, 255, 255, 0.9),  transparent 70%),
+    radial-gradient(ellipse 30% 50% at 70% 55%, rgba(255, 255, 255, 0.7),  transparent 70%);
+  animation: humo-a 16s ease-in-out infinite alternate;
+}
+
+.reserva::after {
+  background:
+    radial-gradient(ellipse 38% 55% at 45% 55%, rgba(255, 255, 255, 0.8),  transparent 70%),
+    radial-gradient(ellipse 32% 50% at 62% 40%, rgba(255, 255, 255, 0.75), transparent 70%);
+  animation: humo-b 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes humo-a {
+  from { transform: translate3d(-14%, 4%, 0) scale(1); }
+  to   { transform: translate3d(14%, -6%, 0) scale(1.2); }
+}
+
+@keyframes humo-b {
+  from { transform: translate3d(12%, -4%, 0) scale(1.15); }
+  to   { transform: translate3d(-16%, 6%, 0) scale(1); }
+}
+
+/* Celulares: menos blur para que vaya fluido */
+@media (max-width: 600px) {
+  .reserva::before,
+  .reserva::after {
+    -webkit-filter: blur(30px);
+    filter: blur(30px);
+  }
+}
+
+.reserva__titulo {
+  margin-bottom: 1.25rem;
+  font-size: 2.8rem;                      /* respaldo */
+  font-size: clamp(2.3rem, 7vw, 3.8rem);
+}
+
+.reserva__texto {
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  color: var(--texto);
+}
+
+.reserva__telefono {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reserva__telefono:hover {
+  color: var(--acento-texto);
+}
+
+/* ----- Botón desplegable igual en todos los navegadores ----- */
+.reserva__desplegable summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.reserva__desplegable summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Formulario desplegable */
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 34rem;
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  background-color: var(--fondo);
+  box-shadow: var(--sombra);
+  text-align: left;
+}
+
+.formulario__etiqueta {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--marron-oscuro);
+}
+
+.formulario__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d9c9b8;
+  border-radius: 10px;
+  background-color: #fff;
+  font-size: 1rem; /* 16px evita el zoom automático en iPhone */
+  color: var(--texto);
+  -webkit-appearance: none;   
+  appearance: none;
+}
+
+.formulario__input:focus {
+  border-color: var(--acento);
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+
+.formulario__opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-right: 1.5rem;
+  cursor: pointer;
+}
+
+.formulario__opcion input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--acento);
+}
+
+.formulario .boton {
+  justify-self: center;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chifa Bonsai</title>
+  <meta name="description" content="Chifa Bonsai: restaurante de comida chifa. Reserva tu mesa y conoce nuestros horarios de atención.">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+
+
+  <header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Chifa Bonsái, ir al inicio">
+      <img class="marca__logo" src="img/webp/logo.webp" alt="Logo de Chifa Bonsái" decoding="async">
+      <span class="marca__nombre">Chifa Bonsái</span>
+      
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+
+      <span class="menu-toggle__icono" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <div class="menu__flores" aria-hidden="true">
+        <img src="img/menu-ramo.svg" alt="">
+        <img src="img/menu-ramo.svg" alt="">
+        <img src="img/menu-ramo.svg" alt="">
+        <img src="img/menu-ramo.svg" alt="">
+      </div>
+      <ul class="menu__lista">
+        <li><a class="menu__enlace" href="reservas.html">Reservar Mesa</a></li>
+        <li><a class="menu__enlace" href="carta.html">Carta</a></li>
+        <li><a class="menu__enlace" href="historia.html">Nuestra historia</a></li>
+        <li><a class="menu__enlace" href="espacio.html">El espacio</a></li>
+        <li><a class="menu__enlace" href="visitanos.html">Visítanos</a></li>
+        <li><a class="menu__enlace" href="equipo.html">Únete a nuestro equipo</a></li>
+      </ul>
+    </nav>
+  </header>
+  <button class="menu-backdrop" type="button" aria-label="Cerrar menú de navegación" data-menu-backdrop hidden></button>
+
+  <main>
+
+
+  <section class="hero" id="inicio">
+
+    <img class="hero__imagen" src="img/webp/portada1.webp" alt="Fachada nocturna de Chifa Bonsai con vista al interior del local a través de los ventanales" fetchpriority="high" decoding="async">
+
+    <div class="hero__contenido">
+      <h1 class="hero__titulo">Chifa Bonsai</h1>
+      <p class="hero__descripcion">Planta o árbol cultivado en una maceta o bandeja.</p>
+      <a class="boton" href="reservas.html">Reservar una mesa</a>
+    </div>
+
+    <aside class="horarios">
+      <h2 class="horarios__titulo">Horarios de atención</h2>
+      <p class="horarios__dias">Miércoles a Lunes</p>
+      <p class="horarios__horas">12:00 p.m. a 10:15 p.m.</p>
+    </aside>
+
+  </section>
+
+  </main>
+  <footer class="pie">
+    <div class="pie__principal">
+      <div class="pie__marca">
+        <p class="pie__rubro">Cocina fusión peruano-nikkei</p>
+        <p class="pie__nombre">Chifa Bonsái</p>
+      </div>
+
+      <address class="pie__contacto">
+        <p>Av. Huancavelica 590 · Chilca, Huancayo</p>
+        <p><a href="tel:+51989958960">+51 989 958 960</a> · <a href="mailto:bonsai@chifa.es">bonsai@chifa.es</a></p>
+        <p><a class="pie__delivery" href="https://www.pedidosya.com.pe/restaurantes/huancayo/chifa-bonsai-271e91ce-bf9f-4556-8cbb-9d420dad26c3-menu" target="_blank" rel="noopener noreferrer">Pide por PedidosYa</a></p>
+        <p class="pie__redes">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </p>
+      </address>
+    </div>
+
+    <div class="pie__legal">
+      <p>Hecho por Noelia Priscila Calva Antonio<br>Valencia Lapa Frida Marleni</p>
+    </div>
+  </footer>
+
+  <nav class="acciones-moviles" aria-label="Accesos rápidos">
+    <a class="acciones-moviles__enlace" href="carta.html">Ver menú</a>
+    <a class="acciones-moviles__enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Huancavelica+590,+Chilca,+Huancayo" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+    <a class="acciones-moviles__enlace acciones-moviles__enlace--acento" href="reservas.html">Reservar</a>
+  </nav>
+  <a class="whatsapp-flotante" href="https://wa.me/51989958960" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 3.2a12.4 12.4 0 0 0-10.6 18.8L3.8 28l6.2-1.6A12.4 12.4 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M11.2 9.7c-.4-.8-.8-.8-1.2-.8h-1c-.4 0-.9.2-1.2.7-.4.5-1.6 1.6-1.6 3.9s1.7 4.5 1.9 4.8c.2.3 3.2 5.1 7.8 6.9 3.9 1.5 4.7 1.2 5.6 1.1.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.1-.2-.4-.3-.9-.6l-3.1-1.5c-.4-.2-.8-.3-1.1.3-.3.5-1.2 1.5-1.5 1.8-.3.3-.6.4-1.1.1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.7-2.6-3.2-.3-.5 0-.8.2-1 .2-.2.5-.6.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8l-1.1-3.1Z" fill="currentColor" transform="translate(2 1) scale(.86)"/>
+    </svg>
+  </a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "chifa-bonsai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Chifa Bonsái con reservas y postulaciones en SQLite o Turso",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@tursodatabase/serverless": "^1.4.1"
+  }
+}

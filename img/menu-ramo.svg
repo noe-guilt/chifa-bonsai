@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="petalo" x1="25" y1="0" x2="165" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E9"/>
+      <stop offset=".62" stop-color="#E9D1A5"/>
+      <stop offset="1" stop-color="#C99B5A"/>
+    </linearGradient>
+    <linearGradient id="hoja" x1="30" y1="0" x2="105" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A3A982"/>
+      <stop offset="1" stop-color="#65704B"/>
+    </linearGradient>
+    <linearGradient id="hojaSeca" x1="0" y1="0" x2="90" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8A474"/>
+      <stop offset="1" stop-color="#82603E"/>
+    </linearGradient>
+    <g id="flor">
+      <g fill="url(#petalo)" stroke="#D3B17A" stroke-opacity=".48" stroke-width="1.4">
+        <ellipse cy="-24" rx="13" ry="27"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(45)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(90)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(135)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(180)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(225)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(270)"/>
+        <ellipse cy="-24" rx="13" ry="27" transform="rotate(315)"/>
+      </g>
+      <circle r="8" fill="#9A7441"/>
+      <circle r="4" fill="#E9C777"/>
+      <g fill="#745331" opacity=".8">
+        <circle cx="-3" cy="-2" r="1"/><circle cx="3" cy="-3" r="1"/>
+        <circle cx="4" cy="2" r="1"/><circle cx="-2" cy="4" r="1"/>
+        <circle cx="0" cy="-5" r=".8"/>
+      </g>
+    </g>
+  </defs>
+  <g stroke="#776543" stroke-linecap="round" stroke-width="3">
+    <path d="M119 356c-9-59 12-102 5-151-8-51-53-89-54-153"/>
+    <path d="M124 281c31-43 55-69 75-125"/>
+    <path d="M120 226c-32-31-59-43-91-49"/>
+    <path d="M125 177c29-27 53-40 81-45"/>
+    <path d="M113 138c-17-31-28-55-29-84"/>
+  </g>
+  <g stroke="#68714E" stroke-width="1.7" stroke-linecap="round">
+    <path d="M91 320c-36-5-58-24-69-52 34 1 57 17 69 52Z" fill="url(#hoja)"/>
+    <path d="M91 318 32 274"/>
+    <path d="M132 298c34-20 66-19 91-1-26 20-57 21-91 1Z" fill="url(#hojaSeca)"/>
+    <path d="m134 297 75 1"/>
+    <path d="M106 253c-39 1-65-14-79-42 34-4 60 8 79 42Z" fill="url(#hojaSeca)"/>
+    <path d="M105 251 39 216"/>
+    <path d="M133 237c34-31 68-38 99-21-26 30-58 38-99 21Z" fill="url(#hoja)"/>
+    <path d="m136 236 77-18"/>
+    <path d="M101 192c-32-18-46-44-44-73 29 15 44 38 44 73Z" fill="url(#hoja)"/>
+    <path d="m100 190-35-56"/>
+    <path d="M143 188c26-30 58-40 89-27-19 30-49 42-89 27Z" fill="url(#hojaSeca)"/>
+    <path d="m146 187 70-22"/>
+    <path d="M99 142c-24-20-32-44-24-69 22 17 31 39 24 69Z" fill="url(#hojaSeca)"/>
+    <path d="m98 140-16-55"/>
+    <path d="M125 327c25-18 50-21 73-9-19 20-43 24-73 9Z" fill="url(#hoja)"/>
+    <path d="m128 326 58-11"/>
+  </g>
+  <g opacity=".97">
+    <use href="#flor" transform="translate(57 91) rotate(-12) scale(1.05)"/>
+    <use href="#flor" transform="translate(180 154) rotate(13) scale(.72)"/>
+    <use href="#flor" transform="translate(78 226) rotate(-8) scale(.9)"/>
+    <use href="#flor" transform="translate(170 274) rotate(10) scale(.58)"/>
+    <g fill="#E8D19F">
+      <circle cx="54" cy="48" r="5"/><circle cx="44" cy="43" r="3"/>
+      <circle cx="167" cy="112" r="4"/><circle cx="177" cy="106" r="3"/>
+      <circle cx="200" cy="231" r="4"/><circle cx="207" cy="224" r="2.5"/>
+    </g>
+  </g>
+</svg>
